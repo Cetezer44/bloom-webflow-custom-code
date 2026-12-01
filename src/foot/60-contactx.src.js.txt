@@ -1,0 +1,7 @@
+!function(){var d=document,busy=0;function go(){var a=d.createElement("a");a.setAttribute("data-contact-open","general");a.hidden=true;d.body.appendChild(a);a.click();a.remove()}
+function load(){if(busy)return;busy=1;var en=d.documentElement.lang==="en";fetch(en?"/en/home":"/",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(h){var x=new DOMParser().parseFromString(h,"text/html"),m=x.getElementById("bl-contact");if(!m)throw 0;
+var p=d.createElement("div");p.setAttribute("data-picker","");p.hidden=true;[].forEach.call(x.querySelectorAll("[data-picker] [data-chip],[data-picker] [data-xphoto]"),function(c){p.appendChild(d.importNode(c,true))});d.body.appendChild(p);
+var s=m.previousElementSibling;if(s&&s.tagName==="STYLE")d.head.appendChild(d.importNode(s,true));d.body.appendChild(d.importNode(m,true));
+[].some.call(x.scripts,function(o){if(o.textContent.indexOf("getElementById('bl-contact')")<0)return false;var n=d.createElement("script");n.textContent=o.textContent;d.body.appendChild(n);return true});
+go()}).catch(function(){location.href=(en?"/en/home":"/")+"#contact"}).then(function(){busy=0})}
+addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('.h-foot a[href$="#contact"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||d.getElementById("bl-contact")&&!d.querySelector("[data-picker][hidden]"))return;e.preventDefault();e.stopPropagation();if(d.getElementById("bl-contact"))go();else load()},true)}();
